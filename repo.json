@@ -1,4 +1,21 @@
 {
   "name": "pucstore",
-  "apps": []
+  "apps": [
+    {
+      "name": "Chimera",
+      "bundleIdentifier": "com.electrateam.chimera",
+      "version": "1.6.5",
+      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/1.6.5-12.2-12.5.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.electrateam.chimera.png"
+    },
+    {
+      "name": "Amethyst",
+      "bundleIdentifier": "com.staturnz.amethyst",
+      "version": "1.1",
+      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/Amethyst.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.staturnz.amethyst.png"
+    }
+  ]
 }
