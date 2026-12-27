@@ -18,30 +18,6 @@
       "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.staturnz.amethyst.png"
     },
     {
-      "name": "Geometry",
-      "bundleIdentifier": "com.robtop.geometryjump",
-      "version": "2.208",
-      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/Geometry.Dash_2.208_12.0_LeTi.ipa",
-      "localizedDescription": "",
-      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.robtop.geometryjump.png"
-    },
-    {
-      "name": "Getting Over It",
-      "bundleIdentifier": "net.Foddy.GettingOverIt",
-      "version": "1.13",
-      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/GettingOverIt_1.13_LeTi.ipa",
-      "localizedDescription": "",
-      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/net.Foddy.GettingOverIt.png"
-    },
-    {
-      "name": "Minecraft",
-      "bundleIdentifier": "com.mojang.minecraftpe",
-      "version": "1.17.41",
-      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/minecraft.1.17.41.ipa",
-      "localizedDescription": "",
-      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.mojang.minecraftpe.png"
-    },
-    {
       "name": "Mochy Remake",
       "bundleIdentifier": "com.puc.mochyios",
       "version": "0.20.7",
@@ -56,14 +32,6 @@
       "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/Opaline_1.13.0.ipa",
       "localizedDescription": "",
       "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.verback.YTLite.png"
-    },
-    {
-      "name": "Super Hexagon",
-      "bundleIdentifier": "com.distractionware.superhexagon",
-      "version": "3.0.2",
-      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/Super-Hexagon-v3-0-2.ipa",
-      "localizedDescription": "",
-      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.distractionware.superhexagon.png"
     },
     {
       "name": "Yozora",
