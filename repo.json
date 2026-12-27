@@ -42,6 +42,14 @@
       "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.mojang.minecraftpe.png"
     },
     {
+      "name": "Mochy Remake",
+      "bundleIdentifier": "com.puc.mochyios",
+      "version": "0.20.7",
+      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/MochyiOS_0.20.7.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.puc.mochyios.png"
+    },
+    {
       "name": "Opaline",
       "bundleIdentifier": "com.verback.YTLite",
       "version": "1.13.0",
