@@ -16,6 +16,14 @@
       "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/Amethyst.ipa",
       "localizedDescription": "",
       "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.staturnz.amethyst.png"
+    },
+    {
+      "name": "Minecraft",
+      "bundleIdentifier": "com.mojang.minecraftpe",
+      "version": "1.17.41",
+      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/minecraft.1.17.41.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.mojang.minecraftpe.png"
     }
   ]
 }
