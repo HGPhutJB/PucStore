@@ -56,6 +56,14 @@
       "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/Super-Hexagon-v3-0-2.ipa",
       "localizedDescription": "",
       "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.distractionware.superhexagon.png"
+    },
+    {
+      "name": "Yozora",
+      "bundleIdentifier": "com.sqmrak.yozora",
+      "version": "2.6.0-stable",
+      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/Yozora-v2.6.0-stable.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.sqmrak.yozora.png"
     }
   ]
 }
