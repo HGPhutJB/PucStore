@@ -1,0 +1,9 @@
+#!/bin/bash
+
+launchctl kill 9 system/com.apple.mobile.lockdown
+
+rm -f /tmp/entitlements_afc2d.xml
+
+[ "$1" = remove ] && uicache
+
+exit 0

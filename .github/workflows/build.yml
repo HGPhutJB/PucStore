@@ -1,0 +1,28 @@
+name: Build DEB
+on:
+  push:
+    paths-ignore: [repo.json, README.md, "icons/**"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      THEOS: ${{ github.workspace }}/../theos
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Theos
+        run: |
+          sudo apt-get update && sudo apt-get install -y fakeroot
+          git clone -q --recursive --depth 1 --shallow-submodules https://github.com/theos/theos.git "$THEOS"
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git /tmp/sdks
+          git -C /tmp/sdks sparse-checkout set iPhoneOS14.5.sdk
+          cp -r /tmp/sdks/iPhoneOS14.5.sdk "$THEOS/sdks/"
+          curl -sfL -o /tmp/tc.tar.xz https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz
+          mkdir -p /tmp/tc "$THEOS/toolchain/linux"
+          tar -xf /tmp/tc.tar.xz -C /tmp/tc
+          mv /tmp/tc/linux/iphone "$THEOS/toolchain/linux/"
+      - run: make package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pucstore-deb
+          path: packages/*.deb

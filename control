@@ -1,0 +1,12 @@
+Package: com.puc.pucstore
+Name: pucstore
+Version: 1.2.0
+Architecture: iphoneos-arm
+Description: IPA installer for jailbroken iOS 12, with AppSync Unified and AFC2 built in.
+Section: Utilities
+Author: puc
+Maintainer: puc
+Depends: firmware (>= 12.0), firmware (<< 13.0), cy+cpu.arm64, mobilesubstrate, ldid
+Conflicts: ai.akemi.appsyncunified, net.angelxwind.appsyncunified, com.cannathea.afc2d-arm64, us.hackulo.appsync50, us.hackulo.appsync50plus, com.hackyouriphone.appsync7, com.teiron.ppsync, appsync50plus2.25pp, com.linusyang.appsync, com.sull.appsyncunified, com.sull.appsyncunifiedbeta, com.xsellize.appsync50, com.xsellize.appsync50plus, appsync50plus.178, appsync50plus2.178, cydia.net.angelxwind.appsyncunified, com.ifucker.appsync, com.sexyphonetech.appsyncunified, appsyncunifiedofficial, org.digbick.asufixed, cn.mingmei.asu623517234615234813, technology.goated.appsync, technology.goated.appsyncunified, vaginalfisting.appsynctool, science.xnu.substitute, akemi.appsink, akemi.appsyncunifed, akemi.appsyncunifed2, akemi.appsyncunifedpatched, appsyncpatched, appsyncrootless, weaponized.autism.technology.appsyncunified, ellekit (< 1.1), com.saurik.afc2d, net.angelxwind.afc2d-arm64, com.mrmadtw.afc2forios11, repo.feng.afc2add11, us.scw.afctwoadd, net.angelxwind.afc2ios70, afc2.25pp, afc2.25pp7, afc2.91, app.taig.afc2
+Replaces: ai.akemi.appsyncunified, net.angelxwind.appsyncunified, com.cannathea.afc2d-arm64, us.hackulo.appsync50, com.saurik.afc2d, net.angelxwind.afc2d-arm64, com.mrmadtw.afc2forios11, repo.feng.afc2add11, us.scw.afctwoadd, net.angelxwind.afc2ios70, afc2.25pp, afc2.25pp7, afc2.91, app.taig.afc2
+Provides: ai.akemi.appsyncunified (= 116.0), com.cannathea.afc2d-arm64 (= 1.2.1), appsync, net.angelxwind.appsyncunified, com.saurik.afc2d, net.angelxwind.afc2d-arm64, com.mrmadtw.afc2forios11, repo.feng.afc2add11, us.scw.afctwoadd, net.angelxwind.afc2ios70, afc2.25pp, afc2.25pp7, afc2.91, app.taig.afc2
