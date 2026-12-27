@@ -15,14 +15,21 @@ static LSApplicationWorkspace *workspace(void) {
     return [objc_getClass("LSApplicationWorkspace") defaultWorkspace];
 }
 
+NSArray<LSApplicationProxy *> *PSAllUserApps(void) {
+    NSMutableArray *apps = [NSMutableArray array];
+    for (LSApplicationProxy *p in [workspace() allInstalledApplications])
+        if ([p.applicationType isEqualToString:@"User"]) [apps addObject:p];
+    [apps sortUsingComparator:^(LSApplicationProxy *a, LSApplicationProxy *b) {
+        return [a.localizedName ?: @"" localizedCaseInsensitiveCompare:b.localizedName ?: @""];
+    }];
+    return apps;
+}
+
 NSArray<LSApplicationProxy *> *PSUserApps(void) {
     NSMutableArray *apps = [NSMutableArray array];
     NSArray *mine = [NSUserDefaults.standardUserDefaults stringArrayForKey:@"installed"];
-    for (LSApplicationProxy *p in [workspace() allInstalledApplications])
-        if ([p.applicationType isEqualToString:@"User"] && [mine containsObject:p.applicationIdentifier]) [apps addObject:p];
-    [apps sortUsingComparator:^(LSApplicationProxy *a, LSApplicationProxy *b) {
-        return [a.localizedName localizedCaseInsensitiveCompare:b.localizedName ?: @""];
-    }];
+    for (LSApplicationProxy *p in PSAllUserApps())
+        if ([mine containsObject:p.applicationIdentifier]) [apps addObject:p];
     if (apps.count < mine.count)
         [NSUserDefaults.standardUserDefaults setObject:[apps valueForKey:@"applicationIdentifier"] forKey:@"installed"];
     return apps;

@@ -29,3 +29,4 @@
 "INSTALLED" = "ĐÃ CÀI";
 "Choose a version" = "Chọn phiên bản";
 "No apps in your sources yet." = "Chưa có app nào trong nguồn.";
+"App Store apps stay encrypted, so their IPA may not install again." = "App từ App Store vẫn bị mã hoá nên IPA xuất ra có thể không cài lại được.";

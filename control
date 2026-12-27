@@ -1,6 +1,6 @@
 Package: com.puc.pucstore
 Name: pucstore
-Version: 1.3.0
+Version: 1.4.0
 Architecture: iphoneos-arm
 Description: IPA installer for jailbroken iOS 12, with AppSync Unified and AFC2 built in.
 Section: Utilities

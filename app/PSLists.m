@@ -146,6 +146,18 @@ static void addAction(UIAlertController *a, NSString *title, UIAlertActionStyle 
     }];
 }
 
+- (void)exportApp:(LSApplicationProxy *)app {
+    NSString *name = [NSString stringWithFormat:@"%@_%@.ipa", app.applicationIdentifier, app.shortVersionString ?: @"0"];
+    NSString *out = [@"/var/mobile/Documents/pucstore" stringByAppendingPathComponent:name];
+    NSString *dir = app.bundleURL.path;
+    [self busy:L(@"Exporting…") work:^{ return PSExport(dir, out); } done:^(NSString *error) {
+        if (error) { [self alert:L(@"Error") message:error]; return; }
+        UIActivityViewController *share = [[UIActivityViewController alloc] initWithActivityItems:@[[NSURL fileURLWithPath:out]] applicationActivities:nil];
+        share.popoverPresentationController.sourceView = self.view;
+        [self presentViewController:share animated:YES completion:nil];
+    }];
+}
+
 @end
 
 @interface PSApps () <UIDocumentPickerDelegate>
@@ -223,17 +235,7 @@ static void addAction(UIAlertController *a, NSString *title, UIAlertActionStyle 
     NSDictionary *update = _updates[app.applicationIdentifier];
     UIAlertController *a = [UIAlertController alertControllerWithTitle:app.localizedName message:app.applicationIdentifier preferredStyle:UIAlertControllerStyleActionSheet];
     if (update) addAction(a, L(@"Update"), UIAlertActionStyleDefault, ^{ [self downloadAndInstall:[NSURL URLWithString:update[@"downloadURL"]]]; });
-    addAction(a, L(@"Export IPA"), UIAlertActionStyleDefault, ^{
-        NSString *name = [NSString stringWithFormat:@"%@_%@.ipa", app.applicationIdentifier, app.shortVersionString ?: @"0"];
-        NSString *out = [@"/var/mobile/Documents/pucstore" stringByAppendingPathComponent:name];
-        NSString *dir = app.bundleURL.path;
-        [self busy:L(@"Exporting…") work:^{ return PSExport(dir, out); } done:^(NSString *error) {
-            if (error) { [self alert:L(@"Error") message:error]; return; }
-            UIActivityViewController *share = [[UIActivityViewController alloc] initWithActivityItems:@[[NSURL fileURLWithPath:out]] applicationActivities:nil];
-            share.popoverPresentationController.sourceView = self.view;
-            [self presentViewController:share animated:YES completion:nil];
-        }];
-    });
+    addAction(a, L(@"Export IPA"), UIAlertActionStyleDefault, ^{ [self exportApp:app]; });
     addAction(a, L(@"Uninstall"), UIAlertActionStyleDestructive, ^{
         NSString *bid = app.applicationIdentifier;
         [self busy:L(@"Uninstalling…") work:^{ return PSUninstall(bid) ? nil : L(@"Could not uninstall."); } done:^(NSString *error) {
@@ -465,6 +467,40 @@ static NSString *appKey(NSDictionary *app) {
 
 @end
 
+@implementation PSExportList {
+    NSArray<LSApplicationProxy *> *_apps;
+}
+
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    _apps = PSAllUserApps();
+    [self.tableView reloadData];
+}
+
+- (NSInteger)tableView:(UITableView *)t numberOfRowsInSection:(NSInteger)s {
+    return _apps.count;
+}
+
+- (NSString *)tableView:(UITableView *)t titleForFooterInSection:(NSInteger)s {
+    return L(@"App Store apps stay encrypted, so their IPA may not install again.");
+}
+
+- (UITableViewCell *)tableView:(UITableView *)t cellForRowAtIndexPath:(NSIndexPath *)ip {
+    UITableViewCell *cell = cellFor(t);
+    LSApplicationProxy *app = _apps[ip.row];
+    cell.textLabel.text = app.localizedName;
+    cell.detailTextLabel.text = [NSString stringWithFormat:@"%@ • %@", app.shortVersionString ?: @"?", app.applicationIdentifier];
+    cell.imageView.image = fitIcon([UIImage _applicationIconImageForBundleIdentifier:app.applicationIdentifier format:2 scale:UIScreen.mainScreen.scale], 40);
+    return cell;
+}
+
+- (void)tableView:(UITableView *)t didSelectRowAtIndexPath:(NSIndexPath *)ip {
+    [t deselectRowAtIndexPath:ip animated:YES];
+    [self exportApp:_apps[ip.row]];
+}
+
+@end
+
 @implementation PSSettings
 
 - (NSInteger)tableView:(UITableView *)t numberOfRowsInSection:(NSInteger)s {
@@ -476,7 +512,7 @@ static NSString *appKey(NSDictionary *app) {
 }
 
 - (NSString *)tableView:(UITableView *)t titleForFooterInSection:(NSInteger)s {
-    return @"pucstore 1.3.0 • GPL-3.0\nAppSync Unified © Karen/あけみ, Linus Yang\nAFC2 © saurik, Cannathea";
+    return @"pucstore 1.4.0 • GPL-3.0\nAppSync Unified © Karen/あけみ, Linus Yang\nAFC2 © saurik, Cannathea";
 }
 
 - (UITableViewCell *)tableView:(UITableView *)t cellForRowAtIndexPath:(NSIndexPath *)ip {

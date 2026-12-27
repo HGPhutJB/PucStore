@@ -9,5 +9,7 @@
 @end
 @interface PSStore : PSBase
 @end
+@interface PSExportList : PSBase
+@end
 @interface PSSettings : PSBase
 @end
