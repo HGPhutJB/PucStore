@@ -1,4 +1,77 @@
 {
   "name": "pucstore",
-  "apps": []
+  "apps": [
+    {
+      "name": "Chimera",
+      "bundleIdentifier": "com.electrateam.chimera",
+      "version": "1.6.5",
+      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/1.6.5-12.2-12.5.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.electrateam.chimera.png"
+    },
+    {
+      "name": "Amethyst",
+      "bundleIdentifier": "com.staturnz.amethyst",
+      "version": "1.1",
+      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/Amethyst.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.staturnz.amethyst.png"
+    },
+    {
+      "name": "Geometry",
+      "bundleIdentifier": "com.robtop.geometryjump",
+      "version": "2.208",
+      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/Geometry.Dash_2.208_12.0_LeTi.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.robtop.geometryjump.png"
+    },
+    {
+      "name": "Getting Over It",
+      "bundleIdentifier": "net.Foddy.GettingOverIt",
+      "version": "1.13",
+      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/GettingOverIt_1.13_LeTi.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/net.Foddy.GettingOverIt.png"
+    },
+    {
+      "name": "Minecraft",
+      "bundleIdentifier": "com.mojang.minecraftpe",
+      "version": "1.17.41",
+      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/minecraft.1.17.41.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.mojang.minecraftpe.png"
+    },
+    {
+      "name": "Mochy Remake",
+      "bundleIdentifier": "com.puc.mochyios",
+      "version": "0.20.7",
+      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/MochyiOS_0.20.7.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.puc.mochyios.png"
+    },
+    {
+      "name": "Opaline",
+      "bundleIdentifier": "com.verback.YTLite",
+      "version": "1.13.0",
+      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/Opaline_1.13.0.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.verback.YTLite.png"
+    },
+    {
+      "name": "Super Hexagon",
+      "bundleIdentifier": "com.distractionware.superhexagon",
+      "version": "3.0.2",
+      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/Super-Hexagon-v3-0-2.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.distractionware.superhexagon.png"
+    },
+    {
+      "name": "Yozora",
+      "bundleIdentifier": "com.sqmrak.yozora",
+      "version": "2.6.0-stable",
+      "downloadURL": "https://github.com/HGPhutJB/PucStore/releases/download/Tiktok/Yozora-v2.6.0-stable.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://raw.githubusercontent.com/HGPhutJB/PucStore/main/icons/com.sqmrak.yozora.png"
+    }
+  ]
 }
