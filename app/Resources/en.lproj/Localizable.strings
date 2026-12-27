@@ -27,3 +27,5 @@
 "GET" = "GET";
 "UPDATE" = "UPDATE";
 "INSTALLED" = "INSTALLED";
+"Choose a version" = "Choose a version";
+"No apps in your sources yet." = "No apps in your sources yet.";

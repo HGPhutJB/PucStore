@@ -27,3 +27,5 @@
 "GET" = "NHẬN";
 "UPDATE" = "CẬP NHẬT";
 "INSTALLED" = "ĐÃ CÀI";
+"Choose a version" = "Chọn phiên bản";
+"No apps in your sources yet." = "Chưa có app nào trong nguồn.";

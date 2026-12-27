@@ -15,7 +15,7 @@ def read_ipa(data):
 
 def build(releases, fetch, repo):
     apps = {}
-    for rel in sorted(releases, key=lambda r: r["created_at"], reverse=True):
+    for rel in sorted(releases, key=lambda r: r.get("published_at") or "", reverse=True):
         if rel.get("draft"):
             continue
         for asset in rel["assets"]:
@@ -27,14 +27,19 @@ def build(releases, fetch, repo):
             except (zipfile.BadZipFile, StopIteration, KeyError, plistlib.InvalidFileException) as e:
                 print("skipped", asset["name"], e)
                 continue
-            if bid in apps or not re.fullmatch(r"[A-Za-z0-9._-]+", bid):
-                continue  # the newest release wins
+            if not re.fullmatch(r"[A-Za-z0-9._-]+", bid):
+                continue
             app = {"name": info.get("CFBundleDisplayName") or info.get("CFBundleName") or bid,
                    "bundleIdentifier": bid,
                    "version": str(info.get("CFBundleShortVersionString", "1.0")),
                    "downloadURL": asset["browser_download_url"],
                    "localizedDescription": rel.get("body") or "",
                    "iconURL": ""}
+            entry = {k: app[k] for k in ("version", "downloadURL", "localizedDescription")}
+            if bid in apps:  # older release: another version of the same app
+                apps[bid]["versions"].append(entry)
+                continue
+            app["versions"] = [entry]
             if icon:
                 os.makedirs("icons", exist_ok=True)
                 with open(f"icons/{bid}.png", "wb") as f:
